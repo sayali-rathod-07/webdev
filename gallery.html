@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3×3 Image Gallery</title>
+  <style>
+    :root {
+      --gap: 12px;
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(0,0,0,.15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: #0f172a; /* slate-900 */
+      color: #e2e8f0;      /* slate-200 */
+    }
+
+    .page {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+    }
+
+    .wrap {
+      width: min(1100px, 100%);
+    }
+
+    .title {
+      margin: 0 0 18px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      line-height: 1.1;
+      font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+
+    /* Maintain perfect squares and cover-fit images */
+    .tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: #0b1222;
+      isolation: isolate;
+    }
+
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .4s ease;
+    }
+
+    .tile:focus-within img,
+    .tile:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Optional caption overlay */
+    .caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+      color: #f8fafc; /* slate-50 */
+      padding: 10px 12px;
+      font-size: .95rem;
+      line-height: 1.2;
+    }
+
+    .caption span {
+      opacity: .8;
+      font-size: .8rem;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+
+    /* A11y: visible focus for keyboard users */
+    .tile a {
+      position: absolute; inset: 0; border-radius: inherit;
+    }
+    .tile a:focus-visible { outline: 3px solid #93c5fd; /* sky-300 */ outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="wrap">
+      <h1 class="title">Image Gallery — 3×3 Grid</h1>
+
+      <section class="gallery" aria-label="Image Gallery">
+        <!-- Replace the image src with your own; these are placeholders -->
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1015/800/800" alt="Mountain landscape with river" loading="lazy" />
+          <figcaption class="caption">Alpine River <span>• ID 1015</span></figcaption>
+          <a href="https://picsum.photos/id/1015/1600/1600" aria-label="Open Alpine River full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1025/800/800" alt="Close-up of a dog" loading="lazy" />
+          <figcaption class="caption">Pup Portrait <span>• ID 1025</span></figcaption>
+          <a href="https://picsum.photos/id/1025/1600/1600" aria-label="Open Pup Portrait full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1035/800/800" alt="Forest with mist" loading="lazy" />
+          <figcaption class="caption">Misty Forest <span>• ID 1035</span></figcaption>
+          <a href="https://picsum.photos/id/1035/1600/1600" aria-label="Open Misty Forest full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1043/800/800" alt="City skyline at dusk" loading="lazy" />
+          <figcaption class="caption">Skyline Dusk <span>• ID 1043</span></figcaption>
+          <a href="https://picsum.photos/id/1043/1600/1600" aria-label="Open Skyline Dusk full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1050/800/800" alt="Ocean waves" loading="lazy" />
+          <figcaption class="caption">Ocean Waves <span>• ID 1050</span></figcaption>
+          <a href="https://picsum.photos/id/1050/1600/1600" aria-label="Open Ocean Waves full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1062/800/800" alt="Desert dunes" loading="lazy" />
+          <figcaption class="caption">Desert Dunes <span>• ID 1062</span></figcaption>
+          <a href="https://picsum.photos/id/1062/1600/1600" aria-label="Open Desert Dunes full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1074/800/800" alt="Snowy mountain peak" loading="lazy" />
+          <figcaption class="caption">Snow Peak <span>• ID 1074</span></figcaption>
+          <a href="https://picsum.photos/id/1074/1600/1600" aria-label="Open Snow Peak full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/1084/800/800" alt="Wild flowers" loading="lazy" />
+          <figcaption class="caption">Wild Bloom <span>• ID 1084</span></figcaption>
+          <a href="https://picsum.photos/id/1084/1600/1600" aria-label="Open Wild Bloom full size"></a>
+        </figure>
+
+        <figure class="tile">
+          <img src="https://picsum.photos/id/109/800/800" alt="Rolling hills" loading="lazy" />
+          <figcaption class="caption">Rolling Hills <span>• ID 109</span></figcaption>
+          <a href="https://picsum.photos/id/109/1600/1600" aria-label="Open Rolling Hills full size"></a>
+        </figure>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
